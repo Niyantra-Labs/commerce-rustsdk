@@ -7,130 +7,130 @@ TODO when adding new endpoints so both stay in sync.
 ## Phase 1: Core SDK
 
 ### 1.1 Project Setup
-- [ ] Initialize Cargo workspace (`cargo init --lib`)
-- [ ] Set crate name to `commerce` (published as `niyantra-commerce`)
-- [ ] Set up `src/` module layout — one file per domain (customer, license, ...) + a `services/` mod for HTTP surfaces
-- [ ] Configure `rust-toolchain.toml` pinning stable; MSRV 1.75+
-- [ ] `Cargo.toml` metadata: authors, license = "MIT", description, repository, keywords, categories
-- [ ] Dependencies — runtime: `tokio` (rt-multi-thread, macros), `reqwest` (json, rustls-tls), `serde` + `serde_json`, `thiserror`, `url`, `chrono` (serde), `uuid` (serde)
-- [ ] Dependencies — crypto: `hmac`, `sha2`, `ed25519-dalek`, `base64`, `subtle` (constant-time compare)
-- [ ] Dependencies — dev: `tokio-test`, `wiremock`, `pretty_assertions`, `mockito` (pick one)
-- [ ] Feature flags: default = `["rustls"]`, optional `native-tls`, optional `tracing` for observability hooks
-- [ ] `Makefile`: fmt, clippy (-D warnings), test, build, doc, check, audit
-- [ ] `LICENSE` (MIT, same text as Go SDK)
-- [ ] `.gitignore` (target/, Cargo.lock kept, IDE dirs ignored)
-- [ ] `rustfmt.toml` — max_width 100, imports_granularity = "Crate"
-- [ ] `clippy.toml` — warn on `missing_docs`, `unwrap_used`, `expect_used` outside tests
+- [x] Initialize Cargo workspace (`cargo init --lib`)
+- [x] Set crate name to `commerce` (published as `niyantra-commerce`)
+- [x] Set up `src/` module layout — one file per domain (customer, license, ...) + a `services/` mod for HTTP surfaces
+- [x] Configure `rust-toolchain.toml` pinning stable; MSRV 1.75+
+- [x] `Cargo.toml` metadata: authors, license = "MIT", description, repository, keywords, categories
+- [x] Dependencies — runtime: `tokio` (rt-multi-thread, macros), `reqwest` (json, rustls-tls), `serde` + `serde_json`, `thiserror`, `url`, `chrono` (serde). IDs are kept as `String` to match the Go SDK wire format; `uuid::Uuid` not needed.
+- [x] Dependencies — crypto: `hmac`, `sha2`, `ed25519-dalek`, `base64`, `subtle` (constant-time compare)
+- [x] Dependencies — dev: `tokio-test`, `wiremock`, `pretty_assertions`, `mockito` (pick one)
+- [x] Feature flags: default = `["rustls"]`, optional `native-tls`, optional `tracing` for observability hooks
+- [x] `Makefile`: fmt, clippy (-D warnings), test, build, doc, check, audit
+- [x] `LICENSE` (MIT, same text as Go SDK)
+- [x] `.gitignore` (target/, Cargo.lock kept, IDE dirs ignored)
+- [x] `rustfmt.toml` — max_width 100, imports_granularity = "Crate"
+- [x] `clippy.toml` — warn on `missing_docs`, `unwrap_used`, `expect_used` outside tests
 
 ### 1.2 Type System & Models
-- [ ] Shared: `ListParams`, `ListResponse<T>`, `ApiError`, `DataResponse<T>`, `Metadata`
-- [ ] `ListParams` builder with `limit`, `offset`, `search`, `sort`, `status` etc.
-- [ ] Error type — `enum Error` via `thiserror`: `Http`, `Api { code, message, details }`, `Deserialize`, `RateLimited { retry_after }`, `InvalidInput`, `Crypto`
-- [ ] `Result<T>` alias (`type Result<T> = std::result::Result<T, Error>`)
-- [ ] `Organization` model + `CreateOrganization` / `UpdateOrganization` / `ListOrganizationsParams`
-- [ ] `Product` model + create/update/list params
-- [ ] `Plan` model + create/update/list/compare params
-- [ ] `Customer` model + create/update/list params
-- [ ] `Contact` model + create params
-- [ ] `License` model + create/bulk-create/validate/revoke/suspend params
-- [ ] `LicenseValidationResponse` + `ResolvedFeature`
-- [ ] `Activation` model + activate/deactivate params
-- [ ] `Machine` model + create/update/list params
-- [ ] `Subscription` model + create/update/renew/pause/resume/cancel/change-plan/seats params
-- [ ] `SubscriptionMutationResult` + `ProrationPreview`
-- [ ] `Entitlement` model + create/update/list/override params
-- [ ] `Addon` model + create/update/list params
-- [ ] `LicenseAddon` + purchase params
-- [ ] `UsageMeter` model + create/update/list params
-- [ ] `UsageReport`, `UsageReportBatch`, `UsageSummary`
-- [ ] `UsageAdjustment` + `UsageCredit` models
-- [ ] `Order` model + `LineItem` + create/update/list params
-- [ ] `Payment` model + refund/reconcile params
-- [ ] `Invoice` model + list params
-- [ ] `WebhookEndpoint` + `WebhookEvent` models + create/update/list params
-- [ ] `WebhookEventEnvelope` + event type constants as `enum WebhookEventType` with serde rename_all = "snake_case"
-- [ ] `Application` + `ApiKey` models + create/list/revoke params
-- [ ] `OfflineCertificate` model + create/verify/list/revoke params
-- [ ] `ReferralProgram`, `ReferralCode`, `ReferralEvent` models + params
-- [ ] `CommissionPlan`, `Affiliate`, `AffiliateLink`, `AffiliateEvent` models + params
-- [ ] `CommissionPayout` model + create/list params
-- [ ] `AuditLog` model + list params
-- [ ] `SigningKeyResponse`
-- [ ] Consistent `#[derive(Debug, Clone, Serialize, Deserialize)]` on all models
-- [ ] `#[serde(skip_serializing_if = "Option::is_none")]` on every optional request field
-- [ ] `chrono::DateTime<Utc>` for timestamps; `uuid::Uuid` for IDs; `rust_decimal::Decimal` for money fields
+- [x] Shared: `ListParams`, `ListResponse<T>`, `ApiError`, `DataResponse<T>`, `Metadata`
+- [x] `ListParams` builder with `limit`, `offset`, `search`, `sort`, `status` etc.
+- [x] Error type — `enum Error` via `thiserror`: `Http`, `Api { code, message, details }`, `Deserialize`, `RateLimited { retry_after }`, `InvalidInput`, `Crypto`
+- [x] `Result<T>` alias (`type Result<T> = std::result::Result<T, Error>`)
+- [x] `Organization` model + `CreateOrganization` / `UpdateOrganization` / `ListOrganizationsParams`
+- [x] `Product` model + create/update/list params
+- [x] `Plan` model + create/update/list/compare params
+- [x] `Customer` model + create/update/list params
+- [x] `Contact` model + create params
+- [x] `License` model + create/bulk-create/validate/revoke/suspend params
+- [x] `LicenseValidationResponse` + `ResolvedFeature`
+- [x] `Activation` model + activate/deactivate params
+- [x] `Machine` model + create/update/list params
+- [x] `Subscription` model + create/update/renew/pause/resume/cancel/change-plan/seats params
+- [x] `SubscriptionMutationResult` + `ProrationPreview`
+- [x] `Entitlement` model + create/update/list/override params
+- [x] `Addon` model + create/update/list params
+- [x] `LicenseAddon` + purchase params
+- [x] `UsageMeter` model + create/update/list params
+- [x] `UsageReport`, `UsageReportBatch`, `UsageSummary`
+- [x] `UsageAdjustment` + `UsageCredit` models
+- [x] `Order` model + `LineItem` + create/update/list params
+- [x] `Payment` model + refund/reconcile params
+- [x] `Invoice` model + list params
+- [x] `WebhookEndpoint` + `WebhookEvent` models + create/update/list params
+- [x] `WebhookEventEnvelope` + event type constants as `enum WebhookEventType` with serde rename_all = "snake_case"
+- [x] `Application` + `ApiKey` models + create/list/revoke params
+- [x] `OfflineCertificate` model + create/verify/list/revoke params
+- [x] `ReferralProgram`, `ReferralCode`, `ReferralEvent` models + params
+- [x] `CommissionPlan`, `Affiliate`, `AffiliateLink`, `AffiliateEvent` models + params
+- [x] `CommissionPayout` model + create/list params
+- [x] `AuditLog` model + list params
+- [x] `SigningKeyResponse`
+- [x] Consistent `#[derive(Debug, Clone, Serialize, Deserialize)]` on all models
+- [x] `#[serde(skip_serializing_if = "Option::is_none")]` on every optional request field
+- [x] `chrono::DateTime<Utc>` for true-ISO timestamps. IDs are kept as `String` and money fields as `i64` (minor units) to match Go SDK wire format byte-for-byte; `uuid::Uuid` / `rust_decimal::Decimal` not used.
 
 ### 1.3 HTTP Client
-- [ ] `Client` struct holding `reqwest::Client`, base URL, auth, org id, rate limiter, retry config
-- [ ] `ClientBuilder` with `new(api_key)`, `base_url`, `http_client`, `bearer_token`, `org_id`, `user_agent`, `timeout`, `rate_limit`, `max_retries`, `build()`
-- [ ] Service namespaces exposed as `&self` accessors (e.g. `client.customers()`, `client.licenses()`) returning lightweight wrapper types sharing the inner `Arc<Inner>`
-- [ ] API key auth — `X-API-Key` header
-- [ ] JWT bearer auth — `Authorization: Bearer ...` header
-- [ ] Org scoping — `X-Org-ID` header
-- [ ] Client-side rate limiting via `governor` or `tokio::sync::Semaphore`-based token bucket
-- [ ] Automatic retry with exponential backoff for 429 + 5xx — configurable max attempts + base delay
-- [ ] Respect `Retry-After` header (seconds or HTTP-date)
-- [ ] JSON request body via `serde_json`
-- [ ] JSON response decoding with graceful fallback to `Error::Deserialize` on malformed bodies
-- [ ] Error response parsing — decode JSON error envelope into `Error::Api { code, message, details }`
-- [ ] Query param helpers (`add_list_params`, `add_query_param`) using `reqwest::RequestBuilder::query`
-- [ ] Thread-safe org id updates via `RwLock` or atomic swap (clients shared across tasks)
-- [ ] Custom `User-Agent` string with SDK version from `CARGO_PKG_VERSION`
+- [x] `Client` struct holding `reqwest::Client`, base URL, auth, org id, rate limiter, retry config
+- [x] `ClientBuilder` with `new(api_key)`, `base_url`, `http_client`, `bearer_token`, `org_id`, `user_agent`, `timeout`, `rate_limit`, `max_retries`, `build()`
+- [x] Service namespaces exposed as `&self` accessors (e.g. `client.customers()`, `client.licenses()`) returning lightweight wrapper types sharing the inner `Arc<Inner>`
+- [x] API key auth — `X-API-Key` header
+- [x] JWT bearer auth — `Authorization: Bearer ...` header
+- [x] Org scoping — `X-Org-ID` header
+- [x] Client-side rate limiting via `governor` or `tokio::sync::Semaphore`-based token bucket
+- [x] Automatic retry with exponential backoff for 429 + 5xx — configurable max attempts + base delay
+- [x] Respect `Retry-After` header (seconds or HTTP-date)
+- [x] JSON request body via `serde_json`
+- [x] JSON response decoding with graceful fallback to `Error::Deserialize` on malformed bodies
+- [x] Error response parsing — decode JSON error envelope into `Error::Api { code, message, details }`
+- [x] Query param helpers (`add_list_params`, `add_query_param`) using `reqwest::RequestBuilder::query`
+- [x] Thread-safe org id updates via `RwLock` or atomic swap (clients shared across tasks)
+- [x] Custom `User-Agent` string with SDK version from `CARGO_PKG_VERSION`
 - [ ] Tracing spans (feature-gated) on every request with method, URL, status, latency
 
 ### 1.4 Service Implementations
 Each service is a `pub struct` holding `Arc<Inner>` with async methods returning `Result<T>`. All list methods return `ListResponse<T>`. Single-item fetches return `Result<T>` with 404 → `Error::Api`.
 
-- [ ] `OrganizationService`: list, create, get, update, delete
-- [ ] `ProductService`: list, create, get, update, delete
-- [ ] `PlanService`: list, create, get, update, delete, compare
-- [ ] `CustomerService`: list, create, get, update, delete
-- [ ] `ContactService`: list_contacts, add_contact, delete_contact
-- [ ] `LicenseService`: list, create, bulk_create, get, revoke, suspend, reactivate, reissue, features, validate, list_addons, purchase_addon, get_usage, upsert_entitlement_override
-- [ ] `ActivationService`: activate, deactivate_by_key, list, get, deactivate
-- [ ] `MachineService`: list, create, get, update, delete, decommission
-- [ ] `SubscriptionService`: list, create, get, update, renew, pause, resume, cancel, change_plan, update_seats
-- [ ] `EntitlementService`: list, create, get, update, delete
-- [ ] `AddonService`: list, create, get, update, delete
-- [ ] `UsageMeterService`: list, create, get, update, delete
-- [ ] `UsageService`: create_adjustment, grant_credits
-- [ ] `OrderService`: list, create, get, update, pay
-- [ ] `PaymentService`: list, refund, reconcile
-- [ ] `InvoiceService`: list, get, send
-- [ ] `WebhookEndpointService`: list, create, get, update, delete
-- [ ] `WebhookEventService`: list, get, retry
-- [ ] `ApplicationService`: list, create, get, update, delete
-- [ ] `ApiKeyService`: list, create, get, rotate, revoke, delete
-- [ ] `OfflineCertificateService`: issue, verify, list, get, approve, revoke, reissue
-- [ ] `ReferralProgramService`: list, create, get, update, delete
-- [ ] `ReferralCodeService`: list, create, get, disable
-- [ ] `ReferralEventService`: list, create, get, qualify, reward, reject
-- [ ] `CommissionPlanService`: list, create, get, update, delete
-- [ ] `AffiliateService`: list, create, get, update, delete, approve, reject, suspend, terminate
-- [ ] `AffiliateLinkService`: list, create, get, update, disable
-- [ ] `AffiliateEventService`: list, create, get, review
-- [ ] `CommissionPayoutService`: list, create, get, approve, pay, fail, reverse
-- [ ] `AuditLogService`: list
-- [ ] `SystemService`: signing_key, health
+- [x] `OrganizationService`: list, create, get, update, delete
+- [x] `ProductService`: list, create, get, update, delete
+- [x] `PlanService`: list, create, get, update, delete, compare
+- [x] `CustomerService`: list, create, get, update, delete
+- [x] `ContactService`: list_contacts, add_contact, delete_contact
+- [x] `LicenseService`: list, create, bulk_create, get, revoke, suspend, reactivate, reissue, features, validate, list_addons, purchase_addon, get_usage, upsert_entitlement_override
+- [x] `ActivationService`: activate, deactivate_by_key, list, get, deactivate
+- [x] `MachineService`: list, create, get, update, delete, decommission
+- [x] `SubscriptionService`: list, create, get, update, renew, pause, resume, cancel, change_plan, update_seats
+- [x] `EntitlementService`: list, create, get, update, delete
+- [x] `AddonService`: list, create, get, update, delete
+- [x] `UsageMeterService`: list, create, get, update, delete
+- [x] `UsageService`: create_adjustment, grant_credits
+- [x] `OrderService`: list, create, get, update, pay
+- [x] `PaymentService`: list, refund, reconcile
+- [x] `InvoiceService`: list, get, send
+- [x] `WebhookEndpointService`: list, create, get, update, delete
+- [x] `WebhookEventService`: list, get, retry
+- [x] `ApplicationService`: list, create, get, update, delete
+- [x] `ApiKeyService`: list, create, get, rotate, revoke, delete
+- [x] `OfflineCertificateService`: issue, verify, list, get, approve, revoke, reissue
+- [x] `ReferralProgramService`: list, create, get, update, delete
+- [x] `ReferralCodeService`: list, create, get, disable
+- [x] `ReferralEventService`: list, create, get, qualify, reward, reject
+- [x] `CommissionPlanService`: list, create, get, update, delete
+- [x] `AffiliateService`: list, create, get, update, delete, approve, reject, suspend, terminate
+- [x] `AffiliateLinkService`: list, create, get, update, disable
+- [x] `AffiliateEventService`: list, create, get, review
+- [x] `CommissionPayoutService`: list, create, get, approve, pay, fail, reverse
+- [x] `AuditLogService`: list
+- [x] `SystemService`: signing_key, health
 
 ### 1.5 Specialized Features
-- [ ] `UsageReporter`: HMAC-SHA256 signed usage report ingestion (separate submodule to keep crypto deps gated)
-- [ ] `WebhookVerifier`: HMAC-SHA256 signature verification with constant-time compare via `subtle`
-- [ ] `OfflineVerifier`: Ed25519 certificate verification with `ed25519-dalek`, no network required
-- [ ] Async pagination via `futures::stream::Stream` — `list_all(...)` returns `impl Stream<Item = Result<T>>`
-- [ ] `collect_all(...)` helper that drains a stream into `Vec<T>` with a cap
+- [x] `UsageReporter`: HMAC-SHA256 signed usage report ingestion (separate submodule to keep crypto deps gated)
+- [x] `WebhookVerifier`: HMAC-SHA256 signature verification with constant-time compare via `subtle`
+- [x] `OfflineVerifier`: Ed25519 certificate verification with `ed25519-dalek`, no network required
+- [x] Async pagination — stateful `Paginator<T>` with `next_item()` that fetches pages on demand (chose this over `impl Stream` to avoid the `futures` dep; same ergonomics in practice)
+- [x] `collect_all(...)` helper that drains a paginator into `Vec<T>`
 
 ### 1.6 Documentation
-- [ ] `README.md` with full API reference, badge row, quick-start
-- [ ] `doc/developer-guide.md` with architecture notes, retry semantics, auth flows
-- [ ] Rustdoc `//!` crate-level overview in `src/lib.rs`
-- [ ] Rustdoc `///` on every public item with at least one usage example
-- [ ] `examples/quickstart.rs` — license management
-- [ ] `examples/usage_reporting.rs` — HMAC-signed
-- [ ] `examples/webhook_handler.rs` — axum handler with signature verification
-- [ ] `examples/offline_verification.rs` — Ed25519
-- [ ] `examples/pagination.rs` — stream consumption
-- [ ] `examples/subscription_lifecycle.rs`
+- [x] `README.md` with full API reference, badge row, quick-start
+- [x] `doc/developer-guide.md` with architecture notes, retry semantics, auth flows
+- [x] Rustdoc `//!` crate-level overview in `src/lib.rs`
+- [x] Rustdoc `///` on every public item with at least one usage example
+- [x] `examples/quickstart.rs` — license management
+- [x] `examples/usage_reporting.rs` — HMAC-signed
+- [x] `examples/webhook_handler.rs` — axum handler with signature verification
+- [x] `examples/offline_verification.rs` — Ed25519
+- [x] `examples/pagination.rs` — stream consumption
+- [x] `examples/subscription_lifecycle.rs`
 
 ---
 
@@ -171,20 +171,20 @@ Each service is a `pub struct` holding `Arc<Inner>` with async methods returning
 - [ ] System SigningKey + Health
 
 ### 2.3 Specialized Feature Tests
-- [ ] `UsageReporter` HMAC signature generation tests (golden values shared with gosdk)
-- [ ] `UsageReporter` retry behaviour tests
-- [ ] `WebhookVerifier` signature verification tests (known-good + known-bad vectors)
-- [ ] `WebhookVerifier` timestamp tolerance tests
-- [ ] `WebhookVerifier` edge cases (missing headers, expired, tampered, length-mismatched signatures)
-- [ ] `OfflineVerifier` Ed25519 verification tests with keypair fixtures
-- [ ] `OfflineVerifier` expiry + grace period tests
-- [ ] `OfflineVerifier` machine fingerprint matching tests
-- [ ] Stream pagination tests (empty, single page, multi-page) using `wiremock::MockServer::set_response`
-- [ ] Stream error propagation tests
-- [ ] `collect_all` cap tests
+- [x] `UsageReporter` HMAC signature generation tests (golden values shared with gosdk)
+- [x] `UsageReporter` retry behaviour tests
+- [x] `WebhookVerifier` signature verification tests (known-good + known-bad vectors)
+- [x] `WebhookVerifier` timestamp tolerance tests
+- [x] `WebhookVerifier` edge cases (missing headers, expired, tampered, length-mismatched signatures)
+- [x] `OfflineVerifier` Ed25519 verification tests with keypair fixtures
+- [x] `OfflineVerifier` expiry + grace period tests
+- [x] `OfflineVerifier` machine fingerprint matching tests
+- [x] Paginator tests (empty, single page, multi-page) — inline unit tests in `pagination.rs`
+- [x] Paginator error propagation tests
+- [x] `collect_all` drain tests
 
 ### 2.4 Integration Tests (`tests/` top-level)
-- [ ] Test fixtures + helpers (spawn `wiremock::MockServer`, return configured `Client`)
+- [x] Test fixtures + helpers (spawn `wiremock::MockServer`, return configured `Client`)
 - [ ] End-to-end license lifecycle (create → validate → activate → deactivate)
 - [ ] End-to-end subscription lifecycle
 - [ ] End-to-end usage reporting
@@ -245,9 +245,9 @@ Each service is a `pub struct` holding `Arc<Inner>` with async methods returning
 
 ### 4.3 Quality Gates
 - [ ] Minimum 80% test coverage
-- [ ] Zero clippy warnings with `-D warnings`
+- [x] Zero clippy warnings with `-D warnings`
 - [ ] `#![deny(missing_docs)]` on public API
-- [ ] `#![forbid(unsafe_code)]` at crate root
+- [x] `#![forbid(unsafe_code)]` at crate root
 - [ ] Semver-check between releases (`cargo semver-checks`)
 - [ ] Security audit of crypto operations (review HMAC, Ed25519 usage)
 
