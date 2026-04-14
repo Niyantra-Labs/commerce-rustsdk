@@ -1,6 +1,6 @@
 # Niyantra Commerce Rust SDK - TODO
 
-Parallel to [`commerce-gosdk`](../commerce-gosdk). The surface area mirrors the
+Parallel to [`commerce-gosdk`](https://github.com/Niyantra-Labs/commerce-gosdk). The surface area mirrors the
 Go SDK one-to-one; crate/idiom choices are Rust-native. Track the Go SDK's
 TODO when adding new endpoints so both stay in sync.
 
