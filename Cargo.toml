@@ -1,0 +1,42 @@
+[package]
+name = "commerce"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+description = "Official Rust client SDK for Niyantra Commerce — a self-hostable licensing, billing, and distribution platform for software vendors."
+repository = "https://github.com/Niyantra-Labs/commerce-rustsdk"
+homepage = "https://github.com/Niyantra-Labs/commerce"
+documentation = "https://docs.rs/commerce"
+readme = "README.md"
+keywords = ["commerce", "licensing", "billing", "saas", "subscription"]
+categories = ["api-bindings", "web-programming::http-client"]
+authors = ["Niyantra Labs"]
+
+[features]
+default = ["rustls"]
+rustls = ["reqwest/rustls-tls"]
+native-tls = ["reqwest/native-tls"]
+
+[dependencies]
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+hex = "0.4"
+hmac = "0.12"
+reqwest = { version = "0.12", default-features = false, features = ["json", "gzip"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+subtle = "2"
+thiserror = "1"
+tokio = { version = "1", features = ["sync", "time", "rt"] }
+url = "2"
+
+[dev-dependencies]
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+pretty_assertions = "1"
+rand_core = { version = "0.6", features = ["std"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "test-util"] }
+wiremock = "=0.6.0"
+
